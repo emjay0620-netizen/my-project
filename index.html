@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BeanCraft — 신선 로스팅 커피 구독</title>
+  <meta name="description" content="BeanCraft 커피 구독: 72시간 내 로스팅, 첫 구독 40% 할인, 무료 익일 배송. 지금 40% 할인으로 첫 구독을 시작하세요." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brown:#2e221f;          /* 다크 브라운 */
+      --brown-700:#3b2a26;
+      --beige:#f5efe6;          /* 크림 베이지 */
+      --beige-200:#faf6f0;
+      --mint:#88e0c3;           /* 민트 포인트 */
+      --mint-600:#5dd0b2;
+      --text:#1f2023;
+      --muted:#5a5e66;
+      --surface:#ffffff;
+      --ring: 0 0 0 .15rem rgba(93,208,178,.35);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --beige:#201a18;
+        --beige-200:#241d1a;
+        --surface:#1a1412;
+        --text:#f3f4f6;
+        --muted:#a9adb7;
+        --shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--beige-200),var(--beige));
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px, 92%); margin:0 auto}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:.6rem; padding:.9rem 1.25rem; border-radius:999px; font-weight:700;
+      background:var(--mint); color:#0c2b23; border:0; cursor:pointer;
+      box-shadow: 0 6px 20px rgba(136,224,195,.35);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 28px rgba(136,224,195,.45)}
+    .btn:active{transform:translateY(0)}
+    .btn--ghost{
+      background:transparent; color:var(--mint); border:2px solid var(--mint);
+      box-shadow:none;
+    }
+    .badge{
+      display:inline-block; padding:.35rem .7rem; font-weight:700; font-size:.8rem;
+      border-radius:999px; background:rgba(136,224,195,.18); color:var(--mint-600);
+    }
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--beige) 70%, transparent);
+      border-bottom:1px solid color-mix(in srgb, var(--brown) 12%, transparent);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:.9rem 0;}
+    .brand{display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.3px}
+    .brand__logo{
+      width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,var(--brown),var(--brown-700));
+      display:grid; place-items:center; color:#fff; font-weight:900; box-shadow: var(--shadow);
+    }
+    .nav__links{display:flex; gap:1rem; align-items:center}
+    .nav__links a{padding:.5rem .8rem; border-radius:10px}
+    .nav__links a:hover{background:color-mix(in srgb, var(--brown) 8%, transparent)}
+    .nav__cta{display:none}
+    @media(min-width:920px){ .nav__cta{display:block} }
+
+    /* Hero */
+    .hero{padding: clamp(2.4rem, 5vw, 5rem) 0}
+    .hero__grid{display:grid; gap:2rem; align-items:center; grid-template-columns:1fr}
+    @media(min-width:920px){ .hero__grid{grid-template-columns:1.1fr .9fr} }
+    .hero h1{
+      font-size: clamp(1.9rem, 3vw + 1rem, 3rem); line-height:1.15; margin:0 0 .8rem; font-weight:900;
+      letter-spacing:-.02em;
+    }
+    .hero p{margin:.2rem 0 1.1rem; color:var(--muted)}
+    .hero__card{
+      background:var(--surface); border-radius:var(--radius); padding:1rem; box-shadow: var(--shadow);
+      display:grid; grid-template-columns:1fr; gap:1rem; overflow:hidden;
+    }
+    .hero__img{
+      aspect-ratio: 5/3; width:100%; object-fit:cover; border-radius:14px;
+    }
+    .hero__cta{display:flex; gap:.7rem; flex-wrap:wrap; align-items:center}
+
+    /* Features */
+    .section{padding: clamp(2.5rem, 6vw, 4rem) 0}
+    .section__head{margin-bottom:1.2rem; display:flex; align-items:end; justify-content:space-between; gap:1rem}
+    .cards{display:grid; grid-template-columns:1fr; gap:1rem}
+    @media(min-width:760px){ .cards{grid-template-columns: repeat(3, 1fr)} }
+    .card{
+      background:var(--surface); border-radius:var(--radius); padding:1.2rem; box-shadow: var(--shadow);
+      border:1px solid color-mix(in srgb, var(--brown) 10%, transparent);
+    }
+    .card h3{margin:.2rem 0 .4rem}
+    .icon{
+      width:38px; height:38px; border-radius:10px; display:grid; place-items:center;
+      background: color-mix(in srgb, var(--mint) 25%, var(--beige));
+    }
+
+    /* Product */
+    .product{
+      display:grid; grid-template-columns:1fr; gap:1.2rem; align-items:center;
+      background:var(--surface); padding:1.2rem; border-radius:var(--radius); box-shadow: var(--shadow);
+      border:1px solid color-mix(in srgb, var(--brown) 10%, transparent);
+    }
+    @media(min-width:920px){ .product{grid-template-columns: .9fr 1.1fr} }
+    .product__img{border-radius:14px; aspect-ratio:4/3; object-fit:cover}
+    .list{padding-left:1.1rem; margin:.5rem 0}
+    .list li{margin:.2rem 0}
+
+    /* Testimonials */
+    .testi{display:grid; grid-template-columns:1fr; gap:1rem}
+    @media(min-width:980px){ .testi{grid-template-columns: repeat(3, 1fr)} }
+    .quote{
+      background:var(--surface); border-radius:var(--radius); padding:1.1rem; box-shadow: var(--shadow);
+      border:1px solid color-mix(in srgb, var(--brown) 10%, transparent);
+    }
+    .quote__user{display:flex; align-items:center; gap:.8rem; margin-top:.6rem}
+    .avatar{width:40px; height:40px; border-radius:50%; object-fit:cover}
+
+    /* CTA Banner */
+    .cta-banner{
+      background: linear-gradient(135deg, var(--brown) 0%, var(--brown-700) 100%);
+      color:#f5f5f5; border-radius: calc(var(--radius) + 6px);
+      padding: clamp(1.4rem, 4vw, 2rem);
+      display:grid; grid-template-columns:1fr; gap:1rem; align-items:center;
+    }
+    @media(min-width:900px){ .cta-banner{grid-template-columns: 1.2fr 1fr} }
+    .form{display:flex; gap:.6rem; flex-wrap:wrap}
+    .input{
+      flex:1 1 240px; padding:.9rem 1rem; border-radius:999px; border:0; outline:none;
+      background:#fff; min-width:220px;
+    }
+    .input:focus{box-shadow: var(--ring)}
+
+    /* FAQ */
+    .faq{display:grid; grid-template-columns:1fr; gap:.8rem}
+    details{
+      background:var(--surface); border-radius:14px; padding:.9rem 1rem; box-shadow: var(--shadow);
+      border:1px solid color-mix(in srgb, var(--brown) 10%, transparent);
+    }
+    summary{cursor:pointer; font-weight:700}
+
+    /* Footer */
+    footer{padding:2rem 0; color:var(--muted); font-size:.95rem}
+    .footgrid{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between}
+
+    /* Helpers */
+    .muted{color:var(--muted)}
+    .kicker{font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; color:var(--mint-600)}
+    .spacer{height:1px; background: color-mix(in srgb, var(--brown) 10%, transparent); margin:1.5rem 0}
+    .visually-hidden{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="BeanCraft 홈">
+        <div class="brand__logo" aria-hidden="true">BC</div>
+        <span>BeanCraft</span>
+      </a>
+      <nav class="nav__links" aria-label="섹션 이동">
+        <a href="#features">특징</a>
+        <a href="#product">구독</a>
+        <a href="#testimonials">후기</a>
+        <a href="#faq">FAQ</a>
+        <span class="nav__cta">
+          <a href="#cta" class="btn" aria-label="지금 40% 할인으로 첫 구독 시작하기">지금 40% 할인으로 첫 구독 시작하기</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <span class="badge" aria-label="첫 구독 40% 할인 뱃지">첫 구독 40% 할인</span>
+          <h1 id="hero-title">72시간 내 로스팅, 다음날 도착.<br>집에서 즐기는 바리스타 퀄리티.</h1>
+          <p>BeanCraft는 주문 즉시 로스팅한 원두를 <strong>무료 익일 배송</strong>으로 보내드리는 커피 구독 서비스입니다. 신선함의 기준을 다시 정의합니다.</p>
+          <ul class="list muted" aria-label="주요 혜택">
+            <li>신선 원두 72시간 내 로스팅</li>
+            <li>첫 구독 40% 할인</li>
+            <li>무료 익일 배송</li>
+          </ul>
+          <div class="hero__cta">
+            <a href="#product" class="btn" aria-label="지금 40% 할인으로 첫 구독 시작하기">지금 40% 할인으로 첫 구독 시작하기</a>
+            <a href="#features" class="btn btn--ghost" aria-label="서비스 특징 살펴보기">서비스 특징 살펴보기</a>
+          </div>
+        </div>
+        <div class="hero__card" aria-label="대표 이미지 카드">
+          <img
+            class="hero__img"
+            src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1400&auto=format&fit=crop"
+            alt="막 로스팅되어 김이 나는 신선한 커피 원두"
+            loading="eager"
+            data-filename="hero-fresh-beans.jpg"
+          />
+          <div class="muted" aria-label="신선도 설명">
+            로스팅 후 최적 숙성 구간을 지나기 전에 배송되어, 향과 바디감을 가장 풍부할 때 만나보세요.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section container" aria-labelledby="feature-title">
+      <div class="section__head">
+        <div>
+          <div class="kicker">Features</div>
+          <h2 id="feature-title">왜 BeanCraft인가요?</h2>
+        </div>
+      </div>
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- fire icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" role="img" aria-label="신선 로스팅 아이콘"><path d="M12 3s5 3.5 5 9a5 5 0 1 1-10 0c0-3 2-5 2-5s-1 3 .5 4c0 0 0-3 2.5-5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>72시간 내 로스팅</h3>
+          <p class="muted">주문과 동시에 로스팅 스케줄에 반영되어 신선한 향미를 그대로 보존합니다.</p>
+        </article>
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- discount icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" role="img" aria-label="할인 아이콘"><path d="M4 12l8-8 8 8-8 8-8-8Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 9h0M15 15h0" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+          </div>
+          <h3>첫 구독 40% 할인</h3>
+          <p class="muted">첫달은 부담 없이. 혜택은 크게. 최고의 가성비로 시작해 보세요.</p>
+        </article>
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">
+            <!-- truck icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" role="img" aria-label="배송 트럭 아이콘"><path d="M3 7h10v7h8l-2-4h-4" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>무료 익일 배송</h3>
+          <p class="muted">신선도 유지를 위해 가장 빠르게, 전국 주요 지역 다음날 도착 보장.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Product Card -->
+    <section id="product" class="section container" aria-labelledby="product-title">
+      <div class="section__head">
+        <div>
+          <div class="kicker">Plans</div>
+          <h2 id="product-title">구독 플랜</h2>
+          <p class="muted">가장 인기 있는 조합으로 시작해 보세요.</p>
+        </div>
+      </div>
+
+      <article class="product" aria-label="구독 상품">
+        <img
+          class="product__img"
+          src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop"
+          alt="크림 베이지 배경에 놓인 원두 패키지와 드리퍼"
+          loading="lazy"
+          data-filename="product-beancraft-subscription.jpg"
+        />
+        <div>
+          <h3 style="margin:.2rem 0 .4rem">BeanCraft 구독 — 바리스타 셀렉션</h3>
+          <p class="muted">밸런스 좋은 하우스 블렌드와 싱글 오리진을 월 2회 번갈아 발송합니다. 분쇄도/원두 옵션 선택 가능.</p>
+          <ul class="list" aria-label="상품 포함 사항">
+            <li>250g × 월 2회 (총 500g)</li>
+            <li>분쇄 옵션: 홀빈 / 핸드드립 / 에스프레소</li>
+            <li>테이스트 노트 카드 + 브루잉 가이드</li>
+          </ul>
+          <div class="spacer" aria-hidden="true"></div>
+          <form action="#" aria-label="구독 옵션 선택 폼">
+            <label class="visually-hidden" for="grind">분쇄도 선택</label>
+            <select id="grind" name="grind" aria-label="분쇄도 선택" style="padding:.7rem .9rem;border-radius:12px;border:1px solid #ddd;min-width:180px;margin-right:.6rem">
+              <option>홀빈 (추천)</option>
+              <option>핸드드립</option>
+              <option>에스프레소</option>
+            </select>
+            <label class="visually-hidden" for="qty">수량</label>
+            <select id="qty" name="qty" aria-label="수량 선택" style="padding:.7rem .9rem;border-radius:12px;border:1px solid #ddd;min-width:110px;margin-right:.6rem">
+              <option>1개</option>
+              <option>2개</option>
+              <option>3개</option>
+            </select>
+            <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+              <a href="#cta" class="btn" aria-label="지금 40% 할인으로 첫 구독 신청하기">지금 40% 할인으로 첫 구독 신청하기</a>
+              <a href="#faq" class="btn btn--ghost" aria-label="자주 묻는 질문 보기">자주 묻는 질문 보기</a>
+            </div>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section container" aria-labelledby="testi-title">
+      <div class="section__head">
+        <div>
+          <div class="kicker">Testimonials</div>
+          <h2 id="testi-title">고객 후기</h2>
+        </div>
+      </div>
+      <div class="testi" role="list">
+        <figure class="quote" role="listitem">
+          <blockquote cite="#" aria-label="고객 후기 1">“도착하자마자 갈아 마셨는데 향이 다릅니다. 신선함이 이렇게 체감될 줄 몰랐어요.”</blockquote>
+          <figcaption class="quote__user">
+            <img class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop" alt="후기 작성자 민지의 프로필 사진" loading="lazy" data-filename="avatar-minji.jpg">
+            <div>
+              <strong>민지 L.</strong><div class="muted">서울 · 핸드드립</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="quote" role="listitem">
+          <blockquote cite="#" aria-label="고객 후기 2">“바쁜 평일에도 다음날 도착해서 루틴이 끊기지 않아요. 가격도 첫달 40%라 부담 없었습니다.”</blockquote>
+          <figcaption class="quote__user">
+            <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=300&auto=format&fit=crop" alt="후기 작성자 재훈의 프로필 사진" loading="lazy" data-filename="avatar-jaehoon.jpg">
+            <div>
+              <strong>재훈 P.</strong><div class="muted">대전 · 라떼러버</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="quote" role="listitem">
+          <blockquote cite="#" aria-label="고객 후기 3">“브루잉 가이드가 동봉되어 있어서 초보자도 실패 없이 맛있게!”</blockquote>
+          <figcaption class="quote__user">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="후기 작성자 소영의 프로필 사진" loading="lazy" data-filename="avatar-soyoung.jpg">
+            <div>
+              <strong>소영 K.</strong><div class="muted">부산 · 입문자</div>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA Banner with Email Form -->
+    <section id="cta" class="section container" aria-labelledby="cta-title">
+      <div class="cta-banner">
+        <div>
+          <div class="kicker">Start Now</div>
+          <h2 id="cta-title" style="margin:.2rem 0 .6rem">지금 40% 할인으로 첫 구독 시작하기</h2>
+          <p class="muted" style="color:#e8e8e8">이메일을 남겨 주시면 맞춤 원두 추천과 함께 할인 코드가 발송됩니다.</p>
+        </div>
+        <form class="form" action="#" method="post" aria-label="이메일 구독 폼">
+          <label class="visually-hidden" for="email">이메일 주소</label>
+          <input class="input" id="email" name="email" type="email" placeholder="이메일 주소를 입력하세요" autocomplete="email" required aria-required="true" />
+          <button class="btn" type="submit" aria-label="구독하고 40% 할인 코드 받기">구독하고 40% 할인 코드 받기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section container" aria-labelledby="faq-title">
+      <div class="section__head">
+        <div>
+          <div class="kicker">FAQ</div>
+          <h2 id="faq-title">자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>정말 로스팅 후 72시간 내에 배송되나요?</summary>
+          <div class="muted">네. 주문이 확정되면 로스터리 스케줄에 즉시 반영되어 24~48시간 이내 로스팅, 포장 후 발송됩니다.</div>
+        </details>
+        <details>
+          <summary>첫 구독 40% 할인은 어떻게 적용되나요?</summary>
+          <div class="muted">이메일 구독 시 제공되는 할인 코드를 결제 단계에서 입력하면 첫달 구독료에 자동 적용됩니다.</div>
+        </details>
+        <details>
+          <summary>익일 배송이 되지 않는 지역도 있나요?</summary>
+          <div class="muted">도서산간 지역은 +1~2일이 소요될 수 있습니다. 결제 페이지에서 주소 입력 시 예상 도착일을 확인하실 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>분쇄 옵션은 중간에 변경할 수 있나요?</summary>
+          <div class="muted">마이페이지에서 분쇄도 및 원두 타입을 회차별로 자유롭게 변경하실 수 있습니다.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container footgrid">
+      <div class="brand" aria-label="BeanCraft 푸터 로고">
+        <div class="brand__logo" aria-hidden="true">BC</div>
+        <span>BeanCraft</span>
+      </div>
+      <div class="muted">© <span id="year"></span> BeanCraft. All rights reserved.</div>
+      <nav aria-label="푸터 링크" style="display:flex; gap:1rem; flex-wrap:wrap">
+        <a href="#" aria-label="이용약관">이용약관</a>
+        <a href="#" aria-label="개인정보 처리방침">개인정보 처리방침</a>
+        <a href="#" aria-label="고객센터">고객센터</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 현재 연도
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 스무스 스크롤 (접근성 고려해 focus 처리)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          el.setAttribute('tabindex','-1');
+          el.focus({preventScroll:true});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
